@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qubic — True Decentralized Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            sans: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          screens: {
+            'xs': '475px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #020c0b; color: #e5e7eb; font-family: 'DM Sans', sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* ── Custom scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #020c0b; }
+    ::-webkit-scrollbar-thumb { background: #00c9a740; border-radius: 4px; }
+
+    /* ── Typography */
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+    .font-ui { font-family: 'Syne', sans-serif; }
+
+    /* ── Hero BG */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -5%, #0d3530 0%, #061a17 45%, #020c0b 100%);
+    }
+
+    /* ── Glow utilities */
+    .teal-glow { box-shadow: 0 0 24px rgba(0,201,167,0.35), 0 0 48px rgba(0,201,167,0.12); }
+    .teal-glow-sm { box-shadow: 0 0 12px rgba(0,201,167,0.25); }
+    .text-glow { text-shadow: 0 0 60px rgba(0,201,167,0.2); }
+    .card-glow:hover { box-shadow: 0 0 0 1px rgba(0,201,167,0.2), 0 16px 48px rgba(0,0,0,0.5); }
+
+    /* ── Animated gradient border */
+    .grad-border {
+      position: relative;
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    .grad-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(0,201,167,0.4) 0%, transparent 50%, rgba(0,201,167,0.15) 100%);
+      z-index: -1;
+    }
+
+    /* ── Scroll reveal base */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+    .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+    /* ── Stagger children */
+    .stagger > * { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+    .stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+    .stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+    .stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.2s; }
+    .stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.3s; }
+    .stagger.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.4s; }
+    .stagger.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+    /* ── Animations */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes pulse-ring { 0%{transform:scale(0.9);opacity:0.6} 100%{transform:scale(1.6);opacity:0} }
+    @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    @keyframes spin-slow { to{transform:rotate(360deg)} }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(30px) scale(0.98)} to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes breathe { 0%,100%{transform:scale(1);opacity:0.3} 50%{transform:scale(1.08);opacity:0.5} }
+    @keyframes blob {
+      0%,100%{border-radius:60% 40% 30% 70% / 60% 30% 70% 40%;transform:translate(0,0)}
+      25%{border-radius:30% 60% 70% 40% / 50% 60% 30% 60%;transform:translate(20px,-20px)}
+      50%{border-radius:50% 60% 30% 60% / 30% 60% 70% 40%;transform:translate(-10px,15px)}
+      75%{border-radius:60% 40% 60% 30% / 70% 30% 50% 60%;transform:translate(15px,10px)}
+    }
+    @keyframes typewriter {
+      from{width:0}
+      to{width:100%}
+    }
+    @keyframes blink { 50%{border-color:transparent} }
+
+    .float { animation: float 6s ease-in-out infinite; }
+    .spin-slow { animation: spin-slow 20s linear infinite; }
+
+    /* ── Hero entrance animations */
+    .hero-animate { animation: heroFadeIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0; }
+    .hero-animate-1 { animation-delay: 0.1s; }
+    .hero-animate-2 { animation-delay: 0.2s; }
+    .hero-animate-3 { animation-delay: 0.35s; }
+    .hero-animate-4 { animation-delay: 0.5s; }
+    .hero-animate-5 { animation-delay: 0.65s; }
+
+    /* ── Ticker tape */
+    .ticker-wrap { overflow: hidden; }
+    .ticker-inner { display: flex; width: max-content; animation: ticker 30s linear infinite; }
+    .ticker-inner:hover { animation-play-state: paused; }
+
+    /* ── Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #00c9a7 60%, #2dd4bf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Shimmer button */
+    .shimmer-btn {
+      background: linear-gradient(90deg, #00c9a7 0%, #2dd4bf 50%, #00c9a7 100%);
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+    }
+    .shimmer-btn:hover { transform: scale(1.05); box-shadow: 0 0 32px rgba(0,201,167,0.4), 0 8px 24px rgba(0,201,167,0.2); }
+    .shimmer-btn:active { transform: scale(0.96); }
+
+    /* ── Secondary button */
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(0,201,167,0.4);
+      background: rgba(0,201,167,0.05);
+    }
+
+    /* ── Number counter */
+    .stat-num { font-feature-settings: "tnum"; }
+
+    /* ── Noise overlay */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* ── Section divider line */
+    .section-line {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, #00c9a7, transparent);
+      display: inline-block;
+    }
+
+    /* ── Roadmap line */
+    .roadmap-line {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, #00c9a730, #00c9a760, #00c9a730, transparent);
+      transform: translateX(-50%);
+    }
+
+    /* ── Nav scroll */
+    nav {
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease, padding 0.3s ease;
+    }
+    nav.scrolled {
+      background: rgba(2,12,11,0.92) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,201,167,0.1);
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    /* ── Scroll progress bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00c9a7, #2dd4bf);
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(0,201,167,0.5);
+    }
+
+    /* ── Back to top ── */
+    #backToTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0,201,167,0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0,201,167,0.3);
+      color: #020c0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      z-index: 50;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(0,201,167,0.3);
+    }
+    #backToTop.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #backToTop:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,201,167,0.5);
+      background: #00c9a7;
+    }
+
+    /* ── Mobile menu */
+    #mobileMenu {
+      transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #mobileMenu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ── Hamburger animation ── */
+    .hamburger-line {
+      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+      transform-origin: center;
+    }
+    .hamburger-active .hamburger-line:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+    .hamburger-active .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger-active .hamburger-line:nth-child(3) { transform: rotate(-45deg) translateY(-6px); width: 20px !important; }
+
+    /* ── Blob background ── */
+    .blob {
+      position: absolute;
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      filter: blur(60px);
+      pointer-events: none;
+      animation: blob 10s ease-in-out infinite;
+    }
+
+    /* ── Magnetic button */
+    .magnetic { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
+
+    /* ── Feature card glow */
+    .feature-card {
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent, rgba(0,201,167,0.25), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card:hover { transform: translateY(-4px); }
+
+    /* ── Ecosystem card */
+    .eco-card {
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .eco-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+
+    /* ── Responsive typography */
+    @media (max-width: 639px) {
+      .hero-headline { font-size: 3.5rem !important; }
+      .section-headline { font-size: 2.25rem !important; }
+    }
+    @media (min-width: 640px) and (max-width: 767px) {
+      .hero-headline { font-size: 5rem !important; }
+      .section-headline { font-size: 2.75rem !important; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .hero-headline { font-size: 6rem !important; }
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ── Custom focus styles ── */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid rgba(0,201,167,0.5);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    /* ── Glowing dot */
+    .glow-dot {
+      position: relative;
+    }
+    .glow-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: rgba(0,201,167,0.4);
+      animation: pulse-ring 2s ease-out infinite;
+      z-index: -1;
+    }
+
+    /* ── Progress bar for roadmap */
+    .roadmap-progress {
+      transition: height 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ── Tokenomics donut animation */
+    .donut-segment {
+      transition: stroke-dasharray 1.5s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ── Grid pattern animation */
+    .grid-pattern {
+      background-image:
+        linear-gradient(rgba(0,201,167,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,201,167,0.12) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+  </style>
+</head>
+<body class="noise">
+
+<!-- Scroll Progress Bar -->
+<div id="scrollProgress"></div>
+
+<!-- Back to Top Button -->
+<button id="backToTop" aria-label="Back to top">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<!-- ════════════════════════ NAVBAR ════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-4 sm:px-6 py-4 md:py-5">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 group magnetic">
+      <div class="w-8 h-8 transition-transform group-hover:scale-110">
+        <svg viewBox="0 0 32 32" fill="none">
+          <g stroke="#00c9a7" stroke-width="2" stroke-linecap="round">
+            <line x1="16" y1="3" x2="16" y2="29"/>
+            <line x1="3" y1="16" x2="29" y2="16"/>
+            <line x1="7" y1="7" x2="25" y2="25"/>
+            <line x1="25" y1="7" x2="7" y2="25"/>
+            <circle cx="16" cy="3" r="1.5" fill="#00c9a7"/>
+            <circle cx="16" cy="29" r="1.5" fill="#00c9a7"/>
+            <circle cx="3" cy="16" r="1.5" fill="#00c9a7"/>
+            <circle cx="29" cy="16" r="1.5" fill="#00c9a7"/>
+          </g>
+        </svg>
+      </div>
+      <span class="font-ui font-bold text-white text-lg tracking-wide group-hover:text-teal-400 transition-colors">Qubic</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-1 font-ui text-sm text-gray-400">
+      <li><a href="#features" class="px-4 py-2 hover:text-white transition-colors duration-300 rounded-lg hover:bg-white/5">Features</a></li>
+      <li><a href="#how-it-works" class="px-4 py-2 hover:text-white transition-colors duration-300 rounded-lg hover:bg-white/5">How It Works</a></li>
+      <li><a href="#ecosystem" class="px-4 py-2 hover:text-white transition-colors duration-300 rounded-lg hover:bg-white/5">Ecosystem</a></li>
+      <li><a href="#tokenomics" class="px-4 py-2 hover:text-white transition-colors duration-300 rounded-lg hover:bg-white/5">Tokenomics</a></li>
+      <li><a href="#roadmap" class="px-4 py-2 hover:text-white transition-colors duration-300 rounded-lg hover:bg-white/5">Roadmap</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#" class="font-ui text-sm text-gray-300 hover:text-white transition-colors duration-300 px-4 py-2">Whitepaper</a>
+      <a href="#" class="shimmer-btn font-ui text-sm font-semibold text-black px-5 py-2.5 rounded-lg magnetic">
+        Get Started
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2 z-50 relative" aria-label="Toggle menu">
+      <span class="hamburger-line w-5 h-0.5 bg-white block rounded-full"></span>
+      <span class="hamburger-line w-5 h-0.5 bg-white block rounded-full"></span>
+      <span class="hamburger-line w-4 h-0.5 bg-teal-400 block rounded-full"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="fixed inset-0 z-40 flex flex-col items-center justify-center gap-5 sm:gap-6 translate-x-full"
+     style="background:rgba(2,12,11,0.98);backdrop-filter:blur(32px)">
+  <a href="#features" class="mobile-link font-display text-3xl sm:text-4xl text-white hover:text-teal-400 transition-colors duration-300 italic">Features</a>
+  <a href="#how-it-works" class="mobile-link font-display text-3xl sm:text-4xl text-white hover:text-teal-400 transition-colors duration-300 italic">How It Works</a>
+  <a href="#ecosystem" class="mobile-link font-display text-3xl sm:text-4xl text-white hover:text-teal-400 transition-colors duration-300 italic">Ecosystem</a>
+  <a href="#tokenomics" class="mobile-link font-display text-3xl sm:text-4xl text-white hover:text-teal-400 transition-colors duration-300 italic">Tokenomics</a>
+  <a href="#roadmap" class="mobile-link font-display text-3xl sm:text-4xl text-white hover:text-teal-400 transition-colors duration-300 italic">Roadmap</a>
+  <a href="#" class="shimmer-btn mt-4 sm:mt-6 font-ui font-semibold text-black px-8 py-3 rounded-lg">Get Started</a>
+</div>
+
+
+<!-- ════════════════════════ HERO ════════════════════════ -->
+<section class="hero-bg relative min-h-screen flex flex-col overflow-hidden" id="hero">
+  <canvas id="starCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+  <!-- Animated blobs -->
+  <div class="blob w-64 h-64 sm:w-80 sm:h-80 top-10 -left-20" style="background:rgba(0,201,167,0.08);animation-delay:0s"></div>
+  <div class="blob w-56 h-56 sm:w-72 sm:h-72 bottom-20 -right-10" style="background:rgba(0,201,167,0.05);animation-delay:-5s"></div>
+
+  <!-- Radial accent glow -->
+  <div class="absolute inset-0 pointer-events-none z-[2]" style="background:radial-gradient(ellipse 60% 40% at 50% 25%, rgba(0,201,167,0.07) 0%, transparent 70%);"></div>
+
+  <!-- Grid pattern overlay -->
+  <div class="absolute inset-0 pointer-events-none opacity-10 z-[2] grid-pattern"></div>
+
+  <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-28 sm:pt-32 pb-20 sm:pb-24">
+
+    <!-- Badge -->
+    <div class="hero-animate hero-animate-1 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-teal-400/25 bg-teal-400/5 mb-8 sm:mb-10 backdrop-blur-sm">
+      <span class="w-1.5 h-1.5 rounded-full bg-teal-400 inline-block glow-dot"></span>
+      <span class="font-ui text-xs text-gray-300 tracking-widest uppercase">The AI-native data security platform</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="hero-animate hero-animate-2 font-display font-bold text-white leading-none tracking-tight text-glow max-w-4xl hero-headline" style="font-size: clamp(3.5rem, 8vw, 7rem);">
+      True<br/>
+      <em class="gradient-text not-italic">Decentralized</em><br/>
+      Intelligence
+    </h1>
+
+    <!-- Subtext -->
+    <p class="hero-animate hero-animate-3 font-body text-gray-400 text-base sm:text-lg max-w-lg mt-6 sm:mt-8 leading-relaxed px-4 sm:px-0">
+      A next-generation Layer 1 delivering instant finality, zero fees, and fast smart contracts powered by UPoW and artificial intelligence.
+    </p>
+
+    <!-- Buttons -->
+    <div class="hero-animate hero-animate-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
+      <a href="#features" class="shimmer-btn font-ui font-semibold text-black text-sm px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl magnetic">
+        Explore the Network
+      </a>
+      <a href="#" class="btn-secondary font-ui text-sm text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl">
+        Read Whitepaper →
+      </a>
+    </div>
+
+    <!-- Live stats bar -->
+    <div class="hero-animate hero-animate-5 flex flex-wrap items-center justify-center gap-6 sm:gap-8 mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-white/5 w-full max-w-2xl px-4">
+      <div class="text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white stat-num"><span class="count-up" data-target="15000" data-suffix="">0</span></div>
+        <div class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">TPS</div>
+      </div>
+      <div class="w-px h-8 bg-white/10 hidden sm:block"></div>
+      <div class="text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white stat-num">$<span class="count-up" data-target="0" data-suffix="">0</span></div>
+        <div class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">Tx Fees</div>
+      </div>
+      <div class="w-px h-8 bg-white/10 hidden sm:block"></div>
+      <div class="text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white stat-num"><span class="count-up" data-target="2" data-suffix="s">0</span></div>
+        <div class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">Finality</div>
+      </div>
+      <div class="w-px h-8 bg-white/10 hidden sm:block"></div>
+      <div class="text-center">
+        <div class="font-display text-2xl sm:text-3xl font-bold text-white stat-num"><span class="count-up" data-target="98" data-suffix="%">0</span></div>
+        <div class="font-body text-xs text-gray-500 mt-1 uppercase tracking-wider">Uptime</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="relative z-10 flex justify-center pb-6 sm:pb-8 float">
+    <div class="flex flex-col items-center gap-2 opacity-30">
+      <div class="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1">
+        <div class="w-1 h-2 bg-white rounded-full" style="animation:float 1.5s ease-in-out infinite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ TICKER ════════════════════════ -->
+<div class="ticker-wrap border-y border-white/5 py-3.5 sm:py-4 bg-dark/50 backdrop-blur-sm relative z-10">
+  <div class="ticker-inner font-ui text-xs text-teal-400/70 tracking-widest uppercase">
+    <span class="mx-6 sm:mx-10">⬡ Useful Proof of Work</span>
+    <span class="mx-6 sm:mx-10">⬡ Zero Fees</span>
+    <span class="mx-6 sm:mx-10">⬡ 15,000+ TPS</span>
+    <span class="mx-6 sm:mx-10">⬡ AI-Powered Smart Contracts</span>
+    <span class="mx-6 sm:mx-10">⬡ Instant Finality</span>
+    <span class="mx-6 sm:mx-10">⬡ Open Source</span>
+    <span class="mx-6 sm:mx-10">⬡ Decentralized AI Compute</span>
+    <span class="mx-6 sm:mx-10">⬡ Layer 1 Blockchain</span>
+    <span class="mx-6 sm:mx-10">⬡ UPoW Consensus</span>
+    <span class="mx-6 sm:mx-10">⬡ Energy-Efficient Mining</span>
+    <span class="mx-6 sm:mx-10">⬡ Useful Proof of Work</span>
+    <span class="mx-6 sm:mx-10">⬡ Zero Fees</span>
+    <span class="mx-6 sm:mx-10">⬡ 15,000+ TPS</span>
+    <span class="mx-6 sm:mx-10">⬡ AI-Powered Smart Contracts</span>
+    <span class="mx-6 sm:mx-10">⬡ Instant Finality</span>
+    <span class="mx-6 sm:mx-10">⬡ Open Source</span>
+    <span class="mx-6 sm:mx-10">⬡ Decentralized AI Compute</span>
+    <span class="mx-6 sm:mx-10">⬡ Layer 1 Blockchain</span>
+    <span class="mx-6 sm:mx-10">⬡ UPoW Consensus</span>
+    <span class="mx-6 sm:mx-10">⬡ Energy-Efficient Mining</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ FEATURES ════════════════════════ -->
+<section id="features" class="relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-transparent to-teal-400/30 pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+
+    <!-- Label + title -->
+    <div class="text-center mb-12 sm:mb-20 reveal">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="section-line"></span>
+        <span class="font-ui text-xs text-teal-400 tracking-widest uppercase">Core Protocol</span>
+        <span class="section-line" style="background:linear-gradient(270deg,#00c9a7,transparent)"></span>
+      </div>
+      <h2 class="font-display font-bold text-white section-headline" style="font-size: clamp(2.25rem, 5vw, 3.75rem);">
+        Built Different.<br/><em class="text-teal-400">By Design.</em>
+      </h2>
+      <p class="font-body text-gray-500 mt-4 sm:mt-5 max-w-xl mx-auto leading-relaxed px-4 sm:px-0">
+        Qubic isn't just another chain. It's an entirely new architecture built to turn computation into intelligence.
+      </p>
+    </div>
+
+    <!-- Feature grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 stagger" id="featureGrid">
+
+      <!-- Feature 1 -->
+      <div class="feature-card grad-border bg-[#0a1614] rounded-2xl p-6 sm:p-8 cursor-default group">
+        <div class="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-6 group-hover:bg-teal-400/20 transition-colors duration-300">
+          <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="font-ui font-semibold text-white text-lg mb-3">Zero-Fee Transactions</h3>
+        <p class="font-body text-gray-500 text-sm leading-relaxed">Send, receive, and execute contracts with absolutely zero gas fees. Forever. Qubic's protocol eliminates the fee model entirely.</p>
+        <div class="mt-6 flex items-center gap-2 text-teal-400 text-sm font-ui cursor-pointer group/link">
+          <span>Learn more</span>
+          <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+      </div>
+
+      <!-- Feature 2 — center graphic -->
+      <div class="rounded-2xl overflow-hidden relative flex items-center justify-center min-h-[200px] sm:min-h-60 border border-teal-400/15 order-first sm:order-none"
+           style="background:radial-gradient(ellipse at center,#0d3530 0%,#020c0b 100%)">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-teal-400/10 animate-ping" style="animation-duration:3s"></div>
+          <div class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-teal-400/20 animate-ping" style="animation-duration:2s"></div>
+        </div>
+        <svg class="relative z-10 w-16 h-20 sm:w-20 sm:h-24 float" viewBox="0 0 80 100" fill="none">
+          <defs>
+            <linearGradient id="bolt" x1="40" y1="0" x2="40" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2dd4bf"/>
+              <stop offset="100%" stop-color="#00c9a7" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <path d="M46 4L10 52h26L30 96l40-56H44L46 4z" fill="url(#bolt)" stroke="#00c9a7" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="absolute bottom-4 right-4 font-ui text-xs text-teal-400/50 tracking-widest">UPoW</div>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="feature-card grad-border bg-[#0a1614] rounded-2xl p-6 sm:p-8 cursor-default group">
+        <div class="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-6 group-hover:bg-teal-400/20 transition-colors duration-300">
+          <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+          </svg>
+        </div>
+        <h3 class="font-ui font-semibold text-white text-lg mb-3">Energy Into Intelligence</h3>
+        <p class="font-body text-gray-500 text-sm leading-relaxed">UPoW transforms mining energy into AI training. Every hash contributes to real artificial intelligence computation instead of being wasted.</p>
+        <div class="mt-6 flex items-center gap-2 text-teal-400 text-sm font-ui cursor-pointer group/link">
+          <span>Learn more</span>
+          <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second row of features -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mt-4 sm:mt-5 stagger" id="featureGrid2">
+      <div class="feature-card grad-border bg-[#0a1614] rounded-2xl p-6 sm:p-8 cursor-default group">
+        <div class="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-6 group-hover:bg-teal-400/20 transition-colors duration-300">
+          <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/>
+          </svg>
+        </div>
+        <h3 class="font-ui font-semibold text-white text-lg mb-3">Open Innovation</h3>
+        <p class="font-body text-gray-500 text-sm leading-relaxed">Fully open-source from day one. Every line of code, every protocol upgrade, every improvement is transparent and community-driven.</p>
+      </div>
+      <div class="feature-card grad-border bg-[#0a1614] rounded-2xl p-6 sm:p-8 cursor-default group">
+        <div class="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-6 group-hover:bg-teal-400/20 transition-colors duration-300">
+          <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="font-ui font-semibold text-white text-lg mb-3">Quantum-Resistant Security</h3>
+        <p class="font-body text-gray-500 text-sm leading-relaxed">Cryptographic architecture designed with post-quantum security in mind. Future-proof your assets against next-generation threats.</p>
+      </div>
+      <div class="feature-card grad-border bg-[#0a1614] rounded-2xl p-6 sm:p-8 cursor-default group sm:col-span-2 lg:col-span-1">
+        <div class="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-6 group-hover:bg-teal-400/20 transition-colors duration-300">
+          <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+          </svg>
+        </div>
+        <h3 class="font-ui font-semibold text-white text-lg mb-3">Instant Finality</h3>
+        <p class="font-body text-gray-500 text-sm leading-relaxed">Transactions achieve true finality in under 2 seconds. No probabilistic confirmation. No waiting. No uncertainty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ HOW IT WORKS ════════════════════════ -->
+<section id="how-it-works" class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,201,167,0.04) 0%, transparent 70%)"></div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="text-center mb-12 sm:mb-20 reveal">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="section-line"></span>
+        <span class="font-ui text-xs text-teal-400 tracking-widest uppercase">The Architecture</span>
+        <span class="section-line" style="background:linear-gradient(270deg,#00c9a7,transparent)"></span>
+      </div>
+      <h2 class="font-display font-bold text-white section-headline" style="font-size: clamp(2.25rem, 5vw, 3.75rem);">
+        How Qubic<br/><em class="text-teal-400">Actually Works</em>
+      </h2>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 items-center">
+
+      <!-- Left: steps list -->
+      <div class="space-y-6 sm:space-y-8">
+        <div class="flex gap-4 sm:gap-5 reveal">
+          <div class="shrink-0 w-10 h-10 rounded-full border border-teal-400/40 flex items-center justify-center font-ui text-sm text-teal-400 font-bold">01</div>
+          <div>
+            <h3 class="font-ui font-semibold text-white mb-2">Computors Validate & Train</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">A network of 676 Computors run AI training tasks (instead of useless hashing) to secure and process the network.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 sm:gap-5 reveal" style="transition-delay:0.1s">
+          <div class="shrink-0 w-10 h-10 rounded-full border border-teal-400/40 flex items-center justify-center font-ui text-sm text-teal-400 font-bold">02</div>
+          <div>
+            <h3 class="font-ui font-semibold text-white mb-2">UPoW Consensus Achieved</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">Useful Proof of Work reaches consensus by verifying real-world AI computations, not arbitrary puzzles.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 sm:gap-5 reveal" style="transition-delay:0.2s">
+          <div class="shrink-0 w-10 h-10 rounded-full border border-teal-400/40 flex items-center justify-center font-ui text-sm text-teal-400 font-bold">03</div>
+          <div>
+            <h3 class="font-ui font-semibold text-white mb-2">Smart Contracts Execute Instantly</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">Qubic's SC (Smart Contracts) environment runs with zero fees and sub-2-second finality across the entire chain.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 sm:gap-5 reveal" style="transition-delay:0.3s">
+          <div class="shrink-0 w-10 h-10 rounded-full border border-teal-400/40 flex items-center justify-center font-ui text-sm text-teal-400 font-bold">04</div>
+          <div>
+            <h3 class="font-ui font-semibold text-white mb-2">AI Output Monetized On-Chain</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">The AI models trained through UPoW are accessible as on-chain services, creating a new economy of decentralized intelligence.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: animated diagram -->
+      <div class="reveal-right relative flex items-center justify-center min-h-[280px] sm:min-h-80">
+        <div class="relative w-52 h-52 sm:w-64 sm:h-64">
+          <!-- Outer ring -->
+          <div class="absolute inset-0 rounded-full border border-teal-400/10 spin-slow"></div>
+          <!-- Mid ring -->
+          <div class="absolute inset-4 sm:inset-6 rounded-full border border-teal-400/20" style="animation:spin-slow 15s linear infinite reverse"></div>
+          <!-- Inner circle -->
+          <div class="absolute inset-8 sm:inset-12 rounded-full border border-teal-400/40 flex items-center justify-center" style="background:radial-gradient(circle,#0d3530,#020c0b)">
+            <svg viewBox="0 0 32 32" fill="none" class="w-8 h-8 sm:w-10 sm:h-10">
+              <g stroke="#00c9a7" stroke-width="2" stroke-linecap="round">
+                <line x1="16" y1="3" x2="16" y2="29"/>
+                <line x1="3" y1="16" x2="29" y2="16"/>
+                <line x1="7" y1="7" x2="25" y2="25"/>
+                <line x1="25" y1="7" x2="7" y2="25"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Orbiting dots -->
+          <div class="absolute inset-0" style="animation:spin-slow 8s linear infinite">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-teal-400 teal-glow-sm"></div>
+          </div>
+          <div class="absolute inset-0" style="animation:spin-slow 12s linear infinite reverse">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-2 h-2 rounded-full bg-teal-400/60"></div>
+          </div>
+          <!-- Labels -->
+          <div class="absolute -top-6 sm:-top-8 left-1/2 -translate-x-1/2 font-ui text-xs text-teal-400/70 whitespace-nowrap">Computors</div>
+          <div class="absolute -bottom-6 sm:-bottom-8 left-1/2 -translate-x-1/2 font-ui text-xs text-teal-400/70 whitespace-nowrap">Smart Contracts</div>
+          <div class="absolute top-1/2 -left-10 sm:-left-14 -translate-y-1/2 font-ui text-xs text-teal-400/70 whitespace-nowrap">UPoW</div>
+          <div class="absolute top-1/2 -right-10 sm:-right-12 -translate-y-1/2 font-ui text-xs text-teal-400/70 whitespace-nowrap">AI Output</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ ECOSYSTEM ════════════════════════ -->
+<section id="ecosystem" class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
+  <div class="absolute inset-0 border-t border-b border-white/5 pointer-events-none"></div>
+  <div class="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/20 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-12 sm:mb-20 reveal">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="section-line"></span>
+        <span class="font-ui text-xs text-teal-400 tracking-widest uppercase">Ecosystem</span>
+        <span class="section-line" style="background:linear-gradient(270deg,#00c9a7,transparent)"></span>
+      </div>
+      <h2 class="font-display font-bold text-white section-headline" style="font-size: clamp(2.25rem, 5vw, 3.75rem);">
+        A Complete<br/><em class="text-teal-400">Web3 Ecosystem</em>
+      </h2>
+      <p class="font-body text-gray-500 mt-4 sm:mt-5 max-w-lg mx-auto leading-relaxed px-4 sm:px-0">Everything a developer, miner, or enterprise needs to build, deploy, and scale on Qubic.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 stagger">
+      <!-- Eco card -->
+      <div class="eco-card rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-7 text-center hover:border-teal-400/20 hover:bg-teal-400/[0.03] cursor-default group">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-teal-400/10 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <h4 class="font-ui font-semibold text-white text-sm mb-2">Developer SDK</h4>
+        <p class="font-body text-xs text-gray-600 leading-relaxed">Build smart contracts and dApps with our full-stack SDK in C++, Rust, and more.</p>
+      </div>
+      <div class="eco-card rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-7 text-center hover:border-teal-400/20 hover:bg-teal-400/[0.03] cursor-default group">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-teal-400/10 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4 class="font-ui font-semibold text-white text-sm mb-2">Qubic Exchange</h4>
+        <p class="font-body text-xs text-gray-600 leading-relaxed">Trade QUBIC and ecosystem tokens on decentralized and centralized exchanges.</p>
+      </div>
+      <div class="eco-card rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-7 text-center hover:border-teal-400/20 hover:bg-teal-400/[0.03] cursor-default group">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-teal-400/10 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h4 class="font-ui font-semibold text-white text-sm mb-2">DAO Governance</h4>
+        <p class="font-body text-xs text-gray-600 leading-relaxed">Community-controlled protocol upgrades and treasury management via on-chain voting.</p>
+      </div>
+      <div class="eco-card rounded-2xl border border-white/5 bg-white/[0.02] p-6 sm:p-7 text-center hover:border-teal-400/20 hover:bg-teal-400/[0.03] cursor-default group sm:col-span-2 lg:col-span-1">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-teal-400/10 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <h4 class="font-ui font-semibold text-white text-sm mb-2">AI Marketplace</h4>
+        <p class="font-body text-xs text-gray-600 leading-relaxed">Access and monetize AI models trained through UPoW directly on-chain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ TOKENOMICS ════════════════════════ -->
+<section id="tokenomics" class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 80% 50% at 50% 50%, rgba(0,201,167,0.03) 0%, transparent 70%)"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-12 sm:mb-20 reveal">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="section-line"></span>
+        <span class="font-ui text-xs text-teal-400 tracking-widest uppercase">Token Economics</span>
+        <span class="section-line" style="background:linear-gradient(270deg,#00c9a7,transparent)"></span>
+      </div>
+      <h2 class="font-display font-bold text-white section-headline" style="font-size: clamp(2.25rem, 5vw, 3.75rem);">
+        QUBIC<br/><em class="text-teal-400">Tokenomics</em>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 items-center">
+
+      <!-- Donut chart visual (CSS) -->
+      <div class="reveal-left flex flex-col items-center">
+        <div class="relative w-52 h-52 sm:w-64 sm:h-64">
+          <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+            <!-- BG ring -->
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#0a1614" stroke-width="14"/>
+            <!-- Mining rewards 45% -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="none" stroke="#00c9a7" stroke-width="14"
+              stroke-dasharray="0 238.76" data-target="107.2 238.76" opacity="0.9"/>
+            <!-- Team 15% -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="none" stroke="#0d9488" stroke-width="14"
+              stroke-dasharray="0 310.26" data-target="35.7 310.26" opacity="0.8"/>
+            <!-- Ecosystem 25% -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="none" stroke="#134e4a" stroke-width="14"
+              stroke-dasharray="0 286.46" data-target="59.5 286.46" opacity="0.9"/>
+            <!-- Reserve 15% -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="none" stroke="#042f2e" stroke-width="14"
+              stroke-dasharray="0 310.26" data-target="35.7 310.26" opacity="0.9"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <div class="font-display text-2xl font-bold text-white">1T</div>
+            <div class="font-body text-xs text-gray-500">Total Supply</div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-6 sm:mt-8 space-y-2 w-full max-w-xs px-4">
+          <div class="flex items-center justify-between font-body text-sm">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-teal-400 inline-block"></span><span class="text-gray-400">Mining Rewards</span></div>
+            <span class="text-white font-ui font-semibold">45%</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-sm">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#0d9488"></span><span class="text-gray-400">Team & Advisors</span></div>
+            <span class="text-white font-ui font-semibold">15%</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-sm">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#134e4a"></span><span class="text-gray-400">Ecosystem Growth</span></div>
+            <span class="text-white font-ui font-semibold">25%</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-sm">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full inline-block" style="background:#042f2e"></span><span class="text-gray-400">Reserve Fund</span></div>
+            <span class="text-white font-ui font-semibold">15%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tokenomics stats -->
+      <div class="reveal-right space-y-4 sm:space-y-6">
+        <div class="p-5 sm:p-6 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-teal-400/20 transition-colors duration-300">
+          <div class="font-ui text-xs text-teal-400 uppercase tracking-widest mb-2">Ticker</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white">QUBIC</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-teal-400/20 transition-colors duration-300">
+            <div class="font-ui text-xs text-teal-400 uppercase tracking-widest mb-2">Total Supply</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">1 Trillion</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-teal-400/20 transition-colors duration-300">
+            <div class="font-ui text-xs text-teal-400 uppercase tracking-widest mb-2">Inflation</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">Controlled</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-teal-400/20 transition-colors duration-300">
+            <div class="font-ui text-xs text-teal-400 uppercase tracking-widest mb-2">Tx Fee</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">$0.00</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-teal-400/20 transition-colors duration-300">
+            <div class="font-ui text-xs text-teal-400 uppercase tracking-widest mb-2">Consensus</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">UPoW</div>
+          </div>
+        </div>
+        <a href="#" class="flex items-center gap-2 text-teal-400 font-ui text-sm hover:gap-3 transition-all duration-300 group">
+          Full tokenomics breakdown
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ ROADMAP ════════════════════════ -->
+<section id="roadmap" class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
+  <div class="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/20 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-4xl mx-auto relative z-10">
+    <div class="text-center mb-12 sm:mb-20 reveal">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="section-line"></span>
+        <span class="font-ui text-xs text-teal-400 tracking-widest uppercase">Development</span>
+        <span class="section-line" style="background:linear-gradient(270deg,#00c9a7,transparent)"></span>
+      </div>
+      <h2 class="font-display font-bold text-white section-headline" style="font-size: clamp(2.25rem, 5vw, 3.75rem);">
+        The Road<br/><em class="text-teal-400">Ahead</em>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <div class="roadmap-line hidden lg:block"></div>
+
+      <div class="space-y-10 sm:space-y-12">
+
+        <!-- Q1 2025 — completed -->
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-0 items-start reveal">
+          <div class="lg:w-1/2 lg:pr-12 lg:text-right w-full">
+            <div class="inline-flex items-center gap-2 font-ui text-xs text-teal-400 tracking-widest uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-teal-400 inline-block"></span> Q1 2025 — Complete
+            </div>
+            <h3 class="font-ui font-semibold text-white text-base mb-2">Genesis & Protocol Launch</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">Mainnet launch, initial Computor network, UPoW consensus established, first smart contracts live.</p>
+          </div>
+          <div class="hidden lg:flex w-px relative justify-center items-center">
+            <div class="w-4 h-4 rounded-full bg-teal-400 teal-glow z-10"></div>
+          </div>
+          <div class="lg:w-1/2 lg:pl-12 w-full hidden lg:block"></div>
+        </div>
+
+        <!-- Q2 2025 — in progress -->
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-0 items-start reveal" style="transition-delay:0.1s">
+          <div class="lg:w-1/2 lg:pr-12 w-full hidden lg:block"></div>
+          <div class="hidden lg:flex w-px relative justify-center items-center">
+            <div class="w-4 h-4 rounded-full bg-teal-400/50 border-2 border-teal-400 z-10 animate-pulse"></div>
+          </div>
+          <div class="lg:w-1/2 lg:pl-12 w-full">
+            <div class="inline-flex items-center gap-2 font-ui text-xs text-yellow-400/80 tracking-widest uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-yellow-400/60 inline-block animate-pulse"></span> Q2 2025 — In Progress
+            </div>
+            <h3 class="font-ui font-semibold text-white text-base mb-2">AI Marketplace Alpha</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">Open access to on-chain AI inference. First third-party dApps. Bridge to EVM ecosystems.</p>
+          </div>
+        </div>
+
+        <!-- Q3 2025 -->
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-0 items-start reveal" style="transition-delay:0.2s">
+          <div class="lg:w-1/2 lg:pr-12 lg:text-right w-full">
+            <div class="inline-flex items-center gap-2 font-ui text-xs text-gray-500 tracking-widest uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-gray-600 inline-block"></span> Q3 2025 — Upcoming
+            </div>
+            <h3 class="font-ui font-semibold text-white text-base mb-2">DAO Governance Launch</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">Full on-chain governance, community treasury, protocol upgrade voting mechanism goes live.</p>
+          </div>
+          <div class="hidden lg:flex w-px relative justify-center items-center">
+            <div class="w-4 h-4 rounded-full border-2 border-gray-600 z-10"></div>
+          </div>
+          <div class="lg:w-1/2 lg:pl-12 w-full hidden lg:block"></div>
+        </div>
+
+        <!-- Q4 2025 -->
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-0 items-start reveal" style="transition-delay:0.3s">
+          <div class="lg:w-1/2 lg:pr-12 w-full hidden lg:block"></div>
+          <div class="hidden lg:flex w-px relative justify-center items-center">
+            <div class="w-4 h-4 rounded-full border-2 border-gray-700 z-10"></div>
+          </div>
+          <div class="lg:w-1/2 lg:pl-12 w-full">
+            <div class="inline-flex items-center gap-2 font-ui text-xs text-gray-500 tracking-widest uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-gray-700 inline-block"></span> Q4 2025 — Planned
+            </div>
+            <h3 class="font-ui font-semibold text-white text-base mb-2">Enterprise SDK & Partnerships</h3>
+            <p class="font-body text-sm text-gray-500 leading-relaxed">Enterprise-grade developer tools, strategic CEX listings, and institutional partnership programme.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ STATS BAND ════════════════════════ -->
+<section class="py-16 sm:py-20 px-4 sm:px-6 border-y border-white/5 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 100% 100% at 50% 50%, rgba(0,201,167,0.03) 0%, transparent 70%)"></div>
+  <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-center stagger relative z-10">
+    <div>
+      <div class="font-display text-3xl sm:text-5xl font-bold text-white"><span class="count-up" data-target="15" data-suffix="k+">0</span></div>
+      <div class="font-body text-xs text-gray-500 mt-2 uppercase tracking-widest">Transactions/sec</div>
+    </div>
+    <div>
+      <div class="font-display text-3xl sm:text-5xl font-bold text-white"><span class="count-up" data-target="676">0</span></div>
+      <div class="font-body text-xs text-gray-500 mt-2 uppercase tracking-widest">Computors</div>
+    </div>
+    <div>
+      <div class="font-display text-3xl sm:text-5xl font-bold text-white">$<span class="count-up" data-target="0" data-suffix=".00">0</span></div>
+      <div class="font-body text-xs text-gray-500 mt-2 uppercase tracking-widest">Transaction Fees</div>
+    </div>
+    <div>
+      <div class="font-display text-3xl sm:text-5xl font-bold text-white"><span class="count-up" data-target="1" data-suffix="T">0</span></div>
+      <div class="font-body text-xs text-gray-500 mt-2 uppercase tracking-widest">QUBIC Supply</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ CTA BAND ════════════════════════ -->
+<section class="py-20 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,201,167,0.08) 0%, transparent 70%)"></div>
+
+  <div class="max-w-3xl mx-auto text-center reveal relative z-10">
+    <div class="flex items-center justify-center gap-3 mb-6">
+      <span class="section-line"></span>
+      <span class="font-ui text-xs text-teal-400 tracking-widest uppercase">Get Started</span>
+      <span class="section-line" style="background:linear-gradient(270deg,#00c9a7,transparent)"></span>
+    </div>
+    <h2 class="font-display font-bold text-white mb-6 leading-none section-headline" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">
+      Ready to Build<br/>the Future?
+    </h2>
+    <p class="font-body text-gray-500 text-base sm:text-lg mb-10 sm:mb-12 max-w-xl mx-auto leading-relaxed px-4 sm:px-0">
+      Join thousands of developers, miners, and enterprises already building on the world's first AI-powered Layer 1 blockchain.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <a href="#" class="shimmer-btn font-ui font-semibold text-black px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base magnetic">
+        Start Building Today
+      </a>
+      <a href="#" class="btn-secondary font-ui text-white px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl text-sm sm:text-base">
+        Join the Community
+      </a>
+    </div>
+
+    <!-- Community links -->
+    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-10 sm:mt-12">
+      <a href="#" class="flex items-center gap-2 font-ui text-sm text-gray-500 hover:text-white transition-colors duration-300 group">
+        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622z"/></svg>
+        Twitter/X
+      </a>
+      <a href="#" class="flex items-center gap-2 font-ui text-sm text-gray-500 hover:text-white transition-colors duration-300 group">
+        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.045.03.056a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.993a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        Discord
+      </a>
+      <a href="#" class="flex items-center gap-2 font-ui text-sm text-gray-500 hover:text-white transition-colors duration-300 group">
+        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+      <a href="#" class="flex items-center gap-2 font-ui text-sm text-gray-500 hover:text-white transition-colors duration-300 group">
+        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ FOOTER ════════════════════════ -->
+<footer class="border-t border-white/5 py-12 sm:py-16 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 sm:gap-12 mb-12 sm:mb-16">
+
+      <!-- Brand col -->
+      <div class="sm:col-span-2">
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-7 h-7">
+            <svg viewBox="0 0 32 32" fill="none">
+              <g stroke="#00c9a7" stroke-width="2" stroke-linecap="round">
+                <line x1="16" y1="3" x2="16" y2="29"/>
+                <line x1="3" y1="16" x2="29" y2="16"/>
+                <line x1="7" y1="7" x2="25" y2="25"/>
+                <line x1="25" y1="7" x2="7" y2="25"/>
+              </g>
+            </svg>
+          </div>
+          <span class="font-ui font-bold text-white">Qubic</span>
+        </div>
+        <p class="font-body text-sm text-gray-600 leading-relaxed max-w-xs">
+          True Decentralized Intelligence. A next-generation Layer 1 where mining energy becomes artificial intelligence.
+        </p>
+        <!-- Socials -->
+        <div class="flex items-center gap-3 sm:gap-4 mt-6">
+          <a href="#" class="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-500 hover:text-teal-400 hover:border-teal-400/30 transition-all duration-300" aria-label="Twitter">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.912-5.622z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-500 hover:text-teal-400 hover:border-teal-400/30 transition-all duration-300" aria-label="Discord">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.045.03.056a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.993a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-500 hover:text-teal-400 hover:border-teal-400/30 transition-all duration-300" aria-label="GitHub">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center text-gray-500 hover:text-teal-400 hover:border-teal-400/30 transition-all duration-300" aria-label="Telegram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="font-ui font-semibold text-white text-sm mb-4 sm:mb-5 uppercase tracking-widest">Protocol</h5>
+        <ul class="space-y-2.5 sm:space-y-3 font-body text-sm text-gray-600">
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">How It Works</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">UPoW Explained</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Whitepaper</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Security Audits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-ui font-semibold text-white text-sm mb-4 sm:mb-5 uppercase tracking-widest">Developers</h5>
+        <ul class="space-y-2.5 sm:space-y-3 font-body text-sm text-gray-600">
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Documentation</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">SDK & APIs</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">GitHub</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Bug Bounty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-ui font-semibold text-white text-sm mb-4 sm:mb-5 uppercase tracking-widest">Community</h5>
+        <ul class="space-y-2.5 sm:space-y-3 font-body text-sm text-gray-600">
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Discord</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Telegram</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Twitter/X</a></li>
+          <li><a href="#" class="hover:text-teal-400 transition-colors duration-300">Blog</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/5 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-body text-xs text-gray-700 text-center sm:text-left">© 2025 Qubic Foundation. All rights reserved.</p>
+      <div class="flex items-center gap-4 sm:gap-6 font-body text-xs text-gray-700">
+        <a href="#" class="hover:text-gray-400 transition-colors duration-300">Privacy Policy</a>
+        <a href="#" class="hover:text-gray-400 transition-colors duration-300">Terms of Service</a>
+        <a href="#" class="hover:text-gray-400 transition-colors duration-300">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════ SCRIPTS ════════════════════════ -->
+<script>
+  // ── Star canvas
+  const canvas = document.getElementById('starCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let starAnimId;
+
+    function resize() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      initStars();
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 80; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.3 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.01 + 0.003,
+        });
+      }
+    }
+
+    function animateStars(ts) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        const opacity = 0.1 + 0.7 * (0.5 + 0.5 * Math.sin(s.phase + ts * s.speed));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${opacity})`;
+        ctx.fill();
+      }
+      starAnimId = requestAnimationFrame(animateStars);
+    }
+
+    resize();
+    starAnimId = requestAnimationFrame(animateStars);
+    window.addEventListener('resize', resize);
+
+    // Pause when not visible
+    const canvasObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!starAnimId) starAnimId = requestAnimationFrame(animateStars);
+        } else {
+          cancelAnimationFrame(starAnimId);
+          starAnimId = null;
+        }
+      });
+    });
+    canvasObserver.observe(canvas);
+  }
+
+  // ── Scroll progress bar
+  const scrollProgress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.style.width = (scrollTop / docHeight * 100) + '%';
+  }, { passive: true });
+
+  // ── Back to top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 500);
+  }, { passive: true });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.transform = menuOpen ? 'translateX(0)' : 'translateX(100%)';
+    menuBtn.classList.toggle('hamburger-active', menuOpen);
+    mobileMenu.classList.toggle('open', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(l => {
+    l.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.style.transform = 'translateX(100%)';
+      menuBtn.classList.remove('hamburger-active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // ── Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  // ── Stagger observer
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        staggerObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.stagger').forEach(el => staggerObserver.observe(el));
+
+  // ── Counter animation
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const isDecimal = target % 1 !== 0;
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const current = target * easeOut;
+          el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+  // ── Donut chart animation
+  const donutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.donut-segment').forEach((segment, i) => {
+          setTimeout(() => {
+            segment.setAttribute('stroke-dasharray', segment.dataset.target);
+          }, i * 200);
+        });
+        donutObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const donutContainer = document.querySelector('.donut-segment')?.closest('.reveal-left');
+  if (donutContainer) donutObserver.observe(donutContainer);
+
+  // ── Magnetic buttons
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) scale(1.05)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+</script>
+</body>
+</html>
